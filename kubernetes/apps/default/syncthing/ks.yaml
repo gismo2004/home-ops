@@ -27,3 +27,5 @@ spec:
       KOPIUR_NAME: syncthing
       KOPIUR_CLAIM: syncthing-data
       KOPIUR_CAPACITY: 20Gi
+      # New app: no snapshot exists yet. Switch to Fail once the first backup ran.
+      KOPIUR_ONMISSING: Continue
