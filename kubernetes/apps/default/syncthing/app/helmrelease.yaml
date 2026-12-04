@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: syncthing
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: syncthing
+  values:
+    # Collection point for everything 3D (CAD projects from the desktop VM,
+    # Klipper config / gcodes / timelapse from the printer host). Those devices
+    # are send-only, this instance is receive-only, and the one volume below is
+    # what the Kopiur component snapshots to B2. Nothing here is the working
+    # copy: a file deleted at the source disappears here too and stays
+    # restorable from the earlier snapshots.
+    defaultPodOptions:
+      securityContext:
+        fsGroup: 568
+        fsGroupChangePolicy: OnRootMismatch
+        supplementalGroups:
+          - 568
+    controllers:
+      syncthing:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              repository: ghcr.io/syncthing/syncthing
+              tag: 2.0.16@sha256:4a961394ca471f4e48f31ad2cef50697e502c8799e2e98477a1c3844e0c5bc54
+            env:
+              # Config and database live on the volume next to the folders, so
+              # the device identity and pairings are part of the same backup.
+              STHOMEDIR: /var/syncthing/config
+              STGUIADDRESS: 0.0.0.0:8384
+              STNODEFAULTFOLDER: "true"
+              STNOUPGRADE: "true"
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /rest/noauth/health
+                    port: &port 8384
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness: *probe
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /rest/noauth/health
+                    port: *port
+                  failureThreshold: 30
+                  periodSeconds: 5
+            securityContext:
+              allowPrivilegeEscalation: false
+              runAsUser: 568
+              runAsGroup: 568
+              runAsNonRoot: true
+              readOnlyRootFilesystem: true
+              seccompProfile:
+                type: RuntimeDefault
+              capabilities:
+                drop:
+                  - ALL
+            resources:
+              requests:
+                cpu: 20m
+                memory: 128Mi
+              limits:
+                cpu: 2000m
+                memory: 1Gi
+    service:
+      app:
+        controller: syncthing
+        ports:
+          http:
+            port: *port
+            targetPort: *port
+      sync:
+        controller: syncthing
+        type: LoadBalancer
+        annotations:
+          # Fixed address the send-only devices dial (no discovery, no relays).
+          lbipam.cilium.io/ips: "10.0.0.224"
+        ports:
+          sync:
+            port: &sync 22000
+            targetPort: *sync
+    route:
+      app:
+        hostnames:
+          - "{{ .Release.Name }}.gismo2004.cc"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: http
+    persistence:
+      data:
+        existingClaim: syncthing-data
+        globalMounts:
+          - path: /var/syncthing
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

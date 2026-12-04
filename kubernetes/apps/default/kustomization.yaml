@@ -32,5 +32,6 @@ resources:
   - ./recyclarr/ks.yaml
   - ./sabnzbd/ks.yaml
   - ./sonarr/ks.yaml
+  - ./syncthing/ks.yaml
   - ./truenas/ks.yaml
   - ./vdf/ks.yaml
