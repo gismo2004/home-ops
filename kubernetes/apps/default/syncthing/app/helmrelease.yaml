@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: ghcr.io/syncthing/syncthing
-              tag: 2.0.16@sha256:4a961394ca471f4e48f31ad2cef50697e502c8799e2e98477a1c3844e0c5bc54
+              tag: 2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546
             env:
               # Config and database live on the volume next to the folders, so
               # the device identity and pairings are part of the same backup.
