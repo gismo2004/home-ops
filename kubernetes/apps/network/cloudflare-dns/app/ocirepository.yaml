@@ -1,5 +1,8 @@
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.toolkit.fluxcd.io/ocirepository_v1.json
+# The official upstream OCI chart. The home-operations charts-mirror copy used
+# before was deprecated on 2026-12-05 ("official chart exists upstream") and is
+# pruned about six months later. Same chart: templates and values are identical.
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
@@ -11,4 +14,4 @@ spec:
     operation: copy
   ref:
     tag: 1.24.0
-  url: oci://ghcr.io/home-operations/charts-mirror/external-dns
+  url: oci://registry.k8s.io/external-dns/charts/external-dns
