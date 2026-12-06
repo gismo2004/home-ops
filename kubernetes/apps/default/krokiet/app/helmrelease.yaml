@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/jlesage/krokiet
-              tag: latest@sha256:0c56b8cf9b7dd69e6b3d834b6cedf675dcf642052b118cd5cace39e26c53f998
+              tag: latest@sha256:99ffae2640684494d7157c300ca8d41ca531aa3c5a1d809f1c54d6dbbbd87125
             env:
               USER_ID: 568
               GROUP_ID: 568
