@@ -24,13 +24,14 @@ spec:
           app:
             image:
               repository: ghcr.io/gismo2004/vokabeltrainer
-              tag: 0.1.0@sha256:b40916d5dd5195708f124391b2e0d061f039561b58d3faeb7d167feef485b6ba
+              tag: 0.2.0@sha256:a8164b096ca5f4aa2b94bf96a8e58344d946aebd2b1022782b137667543ed163
             env:
               DATA_DIR: /data
               # Kokoro sidecar below; audio is generated once per word and cached on the PVC.
               TTS_URL: http://localhost:8880
               TTS_VOICE: bf_emma
-              TTS_SPEED: "0.9"
+              # Slower than 1.0 makes Kokoro put "the"/"a" before short words.
+              TTS_SPEED: "1.0"
             probes:
               liveness: &probe
                 enabled: true
