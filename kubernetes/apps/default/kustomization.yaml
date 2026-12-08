@@ -35,3 +35,4 @@ resources:
   - ./syncthing/ks.yaml
   - ./truenas/ks.yaml
   - ./vdf/ks.yaml
+  - ./vokabeltrainer/ks.yaml
