@@ -24,13 +24,14 @@ spec:
           app:
             image:
               repository: ghcr.io/gismo2004/vokabeltrainer
-              tag: 0.2.2@sha256:b34135fcca651bbb5d103b40ce764f8c9508356dd251d7ab32327b3d7cafd34c
+              tag: 0.2.3@sha256:4f8f3e1a2bb2b733010910f57dfda9636a794bf7551b312a5fec7f9274483919
             env:
               DATA_DIR: /data
               # Kokoro sidecar below; audio is generated once per word and cached on the PVC.
               TTS_URL: http://localhost:8880
-              TTS_VOICE: bf_emma
-              # Slower than 1.0 makes Kokoro put "the"/"a" before short words.
+              TTS_VOICE: af_heart
+              # af_heart: the British voices speak single words badly (stray "the",
+              # "purpled"); measured with Whisper. Slower than 1.0 adds artefacts too.
               TTS_SPEED: "1.0"
             probes:
               liveness: &probe
