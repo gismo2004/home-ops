@@ -27,3 +27,5 @@ spec:
       KOPIUR_NAME: vokabeltrainer
       KOPIUR_CLAIM: vokabeltrainer-data
       KOPIUR_CAPACITY: 2Gi
+      # New app, no history to restore yet.
+      KOPIUR_ONMISSING: Continue
