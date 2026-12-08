@@ -33,8 +33,18 @@ spec:
             image:
               repository: ghcr.io/recyclarr/recyclarr
               tag: 9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
-            args:
+            # Since v9 the image runs a permanent server with its own schedule. To keep
+            # the nightly one-shot CronJob, the CLI runs instead of the server, and an
+            # empty RECYCLARR_SERVER_URL makes it start a temporary server for this one
+            # sync and stop it at the end (tested 2026-12-08: both instances synced,
+            # no changes against 8.8.1).
+            command:
+              - /sbin/tini
+              - --
+              - recyclarr
               - sync
+            env:
+              RECYCLARR_SERVER_URL: ""
             envFrom:
               - secretRef:
                   name: recyclarr-secret
