@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gismo2004/vokabeltrainer
-              tag: 0.2.1@sha256:b7a69965d9f7a25812495a8a45146f0b350781f488d365d41e45fde007f0ee22
+              tag: 0.2.2@sha256:b34135fcca651bbb5d103b40ce764f8c9508356dd251d7ab32327b3d7cafd34c
             env:
               DATA_DIR: /data
               # Kokoro sidecar below; audio is generated once per word and cached on the PVC.
