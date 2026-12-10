@@ -64,11 +64,12 @@ spec:
               # The model ships in the image; skip the download on every start.
               DOWNLOAD_MODEL: "false"
               HOME: /tmp
-              # The image's jemalloc keeps freed memory for 30+30 s; each
-              # sentence allocates ~350 MB, so a burst of new words (lesson
-              # upload) stacked up past the limit (OOMKilled 2026-12-10).
-              # Hand freed memory back at once instead.
-              MALLOC_CONF: oversize_threshold:0,background_thread:true,dirty_decay_ms:0,muzzy_decay_ms:0
+              # The image sets jemalloc muzzy_decay_ms:30000: each sentence left
+              # ~350 MB behind for up to a minute, so a burst of new words
+              # (lesson upload) stacked past the limit (OOMKilled 2026-12-10).
+              # muzzy 0 keeps the peak at ~1.4 GB at the old speed (~2 s/word);
+              # dirty 0 as well would cost 5 s/word (measured).
+              MALLOC_CONF: oversize_threshold:0,background_thread:true,dirty_decay_ms:30000,muzzy_decay_ms:0
             probes:
               liveness:
                 enabled: true
