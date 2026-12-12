@@ -60,6 +60,21 @@ spec:
               matchers:
                 - alertname =~ "KubePersistentVolume(FillingUp|InodesFillingUp)"
                 - persistentvolumeclaim =~ ".*-kopia-cache"
+            # Weekly backup verification on the Proxmox host (PBS, Saturday
+            # 03:00, about 15 minutes) reads its files memory-mapped, which
+            # counts as major page faults. Outside that hour the alert is live.
+            - receiver: home-assistant
+              matchers:
+                - alertname = "NodeMemoryMajorPagesFaults"
+                - instance = "proxmox"
+              mute_time_intervals:
+                - pbs-weekly-verify
+              group_by:
+                - alertname
+                - namespace
+                - exported_namespace
+              group_wait: 1m
+              repeat_interval: 24h
             - receiver: home-assistant
               matchers:
                 - severity =~ "warning|critical"
@@ -69,6 +84,14 @@ spec:
                 - exported_namespace
               group_wait: 1m
               repeat_interval: 24h
+        time_intervals:
+          - name: pbs-weekly-verify
+            time_intervals:
+              - weekdays: ["saturday"]
+                times:
+                  - start_time: "02:55"
+                    end_time: "04:00"
+                location: Europe/Vienna
         receivers:
           - name: "null"
           - name: home-assistant
