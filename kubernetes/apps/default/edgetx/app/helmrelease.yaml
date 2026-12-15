@@ -17,7 +17,7 @@ spec:
           app:
             image:
               repository: ghcr.io/edgetx/edgetx-dev
-              tag: latest@sha256:3ecd2eb9144c7f77fbd536b962bb3293748130af1dcbeb9e8e0d5b18f0ecaf66
+              tag: latest@sha256:b67667acee22c7dbe0d57d94f2a9dcbc3fabc789ad08e7301a2d44af15a32645
             env:
               HOME: /workspace
             args:
