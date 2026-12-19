@@ -18,8 +18,12 @@ copied in unconverted. The Amlogic DV core rejects it on every frame
   movies/tv categories, so software downloads keep their .exe/.iso files.
 - anything else: untouched.
 
-Arguments follow SABnzbd's script interface: argv[1] is the job's final
-folder, argv[5] its category, argv[7] the post-processing status.
+Job details come from SABnzbd's script interface: the environment
+variables SAB_COMPLETE_DIR (final folder), SAB_CAT (category) and
+SAB_PP_STATUS (post-processing status). SABnzbd 5.2.0 stopped passing them
+as arguments as well; argv[1], argv[5] and argv[7] are still read for older
+versions. Without either the job is left alone: on 2026-12-18 the missing
+arguments counted as a failure and 26 good downloads were blocklisted.
 """
 
 import json
@@ -111,10 +115,14 @@ def run_local(job_dir, category):
 
 
 def main():
-    if len(sys.argv) < 8:
-        print("usage: media_check.py <dir> <nzb> <name> <x> <category> <group> <status>")
-        return 1
-    job_dir, category, status = sys.argv[1], sys.argv[5], sys.argv[7]
+    env = os.environ
+    if env.get("SAB_COMPLETE_DIR"):
+        job_dir, category, status = env["SAB_COMPLETE_DIR"], env.get("SAB_CAT", ""), env.get("SAB_PP_STATUS", "")
+    elif len(sys.argv) >= 8:
+        job_dir, category, status = sys.argv[1], sys.argv[5], sys.argv[7]
+    else:
+        print("skipped (no job details from SABnzbd: neither SAB_COMPLETE_DIR nor arguments)")
+        return 0
     if status != "0":
         print(f"skipped (failed job, status={status})")
         return 0
