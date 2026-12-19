@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+# Gatus checks every app through its route, the way a browser reaches it.
+# Until 2026-12-19 a failing check only turned the status page red: SABnzbd
+# answered 403 for 15 hours after an update and nobody was told. 10 minutes
+# rides out a normal restart or update of the app.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gatus
+spec:
+  groups:
+    - name: gatus
+      rules:
+        - alert: GatusEndpointDown
+          annotations:
+            summary: "{{ $labels.name }} ist seit über 10 Minuten über seine Adresse nicht erreichbar (Status-Seite)."
+          expr: gatus_results_endpoint_success == 0
+          for: 10m
+          labels:
+            severity: warning

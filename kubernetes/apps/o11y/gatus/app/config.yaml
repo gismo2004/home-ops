@@ -1,6 +1,10 @@
 web:
   port: 8080
 
+# /metrics for Prometheus: the GatusEndpointDown rule (prometheusrule.yaml)
+# turns a failing check into the same phone alert as every other warning.
+metrics: true
+
 ui:
   title: "Gismo Status"
   header: "Infrastructure & Services"

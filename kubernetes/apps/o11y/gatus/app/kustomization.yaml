@@ -5,6 +5,8 @@ kind: Kustomization
 resources:
   - ./ocirepository.yaml
   - ./helmrelease.yaml
+  - ./servicemonitor.yaml
+  - ./prometheusrule.yaml
 configMapGenerator:
   - name: gatus-config
     files:
