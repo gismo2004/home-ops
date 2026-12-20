@@ -92,7 +92,7 @@ spec:
             # reason for existing.
             image:
               repository: ghcr.io/linuxserver/code-server
-              tag: 4.151.0@sha256:29477bc4db901c7067c13a028a484475bfda765058bc955c054c68ac5ae85eb1
+              tag: 4.151.0@sha256:79319c17d3ff708aa444eab426651e9979a768388c7e911ea7efb56bc096ac7b
             env:
               PUID: "568"
               PGID: "568"
