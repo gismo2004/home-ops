@@ -39,6 +39,10 @@ spec:
             image:
               repository: ghcr.io/0xerr0r/blocky
               tag: v0.38.0@sha256:04a5467be7b950b04e0070a50bf6d5e8b701f60ca58dc5753f514390dc884092
+            env:
+              # A folder: blocky merges every YAML file below it in lexical
+              # path order, later files win (see persistence below).
+              BLOCKY_CONFIG_FILE: /app/config
             probes:
               liveness:
                 enabled: true
@@ -175,11 +179,17 @@ spec:
         type: configMap
         name: blocky-conf
         globalMounts:
-          # No subPath, matching the old working release. blocky accepts a
-          # config directory, so the ConfigMap mounts as a directory here.
-          # Do not "fix" this to a subPath mount without testing it.
-          - path: /app/config.yml
+          # Mounted as a directory, not with subPath: blocky reads a config
+          # folder, and a subPath mount would not follow ConfigMap updates.
+          - path: /app/config/base
+            readOnly: true
       lists:
         existingClaim: blocky-data
         globalMounts:
           - path: /mnt/data
+          # Optional local YAML files, merged over the base config ("local"
+          # sorts after "base"). Maps merge key by key, a list replaces the
+          # base list as a whole. An empty folder changes nothing.
+          - path: /app/config/local
+            subPath: blocky/config.d
+            readOnly: true

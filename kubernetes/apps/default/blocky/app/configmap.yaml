@@ -1,5 +1,7 @@
 ---
-# Blocky's complete runtime config and the single source of truth for it.
+# Blocky's base runtime config. YAML files in blocky/config.d on the data
+# volume are merged over it (maps key by key, lists replaced as a whole); see
+# the mounts in helmrelease.yaml.
 #
 # Do NOT add a `redis:` block. There is no shared cache -- each replica
 # keeps its own in-memory cache. A redis block defaults to `required: true`,
