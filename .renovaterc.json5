@@ -105,6 +105,15 @@
       ignoreTests: true,
     },
     {
+      // 0.8.1 and 0.8.2 fail in changed-only mode on apps whose Kustomization
+      // has a dependsOn chain (home-operations/flate#1814). Stay on 0.8.0 and
+      // take the next release after them. Remove this rule once that is in.
+      description: "Skip flate 0.8.1 and 0.8.2",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["/^home-operations\\/flate/"],
+      allowedVersions: "!/^v?0\\.8\\.[12]$/",
+    },
+    {
       // Normal applications: minor and patch merge unattended. Major never
       // does -- that is where behaviour changes.
       description: "Auto-merge app minor/patch",
