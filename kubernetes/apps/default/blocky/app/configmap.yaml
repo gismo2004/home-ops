@@ -26,7 +26,10 @@ data:
         default:
         - https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/optional-list.txt
         - https://raw.githubusercontent.com/anudeepND/whitelist/master/domains/whitelist.txt
-        - https://raw.githubusercontent.com/rahilpathan/pihole-whitelist/main/1.LowWL.txt
+        # No broad third-party allowlists here: an allowlist wins over every
+        # denylist of its group, so each entry that is also on a denylist
+        # silently stops being blocked. Single domains go into
+        # /mnt/data/blocky/whitelist.txt.
       blockType: nxDomain
       clientGroupsBlock:
         default:
