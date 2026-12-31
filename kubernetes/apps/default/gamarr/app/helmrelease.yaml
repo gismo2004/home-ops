@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gamarr-app/gamarr
-              tag: 1.1.0.809@sha256:c396143eddd76a337bf7fb2686a26d3ba88ebc0168eb4b32adcf95917c017559
+              tag: 1.1.0.814@sha256:e31bc40658a637380eca4b1c922222f792779ebd3051fc7a3fa0ebda2e8f1110
             # Started directly as 568, bypassing the image's s6 init: all it adds for
             # Gamarr is the TMPDIR (/run/gamarr-temp, an emptyDir below) and chowns
             # that are already satisfied (/config is 568, /app/gamarr is read-only use).
